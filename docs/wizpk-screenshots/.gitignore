@@ -1,0 +1,4 @@
+# Exported reports hold real customer data and stay out of Git.
+/14-exports/
+*.pdf
+*.xlsx

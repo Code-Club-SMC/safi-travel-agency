@@ -29,11 +29,11 @@ A back-office web app for Safi Travel Agency. Staff will use it to record sales 
 
 ## Private data: `docs/wizpk-screenshots/`
 
-- This local-only folder (about 500 MB of PNG, PDF and XLSX files) contains real customer names, balances and passenger details.
-- Never commit it, force-add it (`git add -f`), upload it, or send its contents to an external service.
-- Never copy record values from it into tracked files, commit messages, issues, fixtures or seed data. Tracked docs describe structure only; use invented sample data.
-- It is ignored by a `.gitignore` inside the folder that also ignores itself, so neither the folder nor its protection exists in a fresh clone. If you copy or move the captures, make sure the new location is ignored before running `git add`.
-- Git has no copy of it. Do not run `git clean -x` or `git clean -X`, and do not delete or overwrite captures.
+- This folder contains real customer names, balances and passenger details.
+- The PNG images and the folder's `README.md` are tracked in Git, so this repository must stay private. Never make it public or push it to a public remote: the images would remain in the history even if deleted later.
+- The PDF and XLSX files in `14-exports/` are not in Git and exist only on the original computer. Never force-add them (`git add -f`), delete or overwrite them, or run `git clean -x` or `git clean -X`.
+- Never upload the folder or send its contents to any other external service.
+- Never copy record values from it into other tracked files, commit messages, issues, fixtures or seed data. Other docs describe structure only; use invented sample data.
 
 ## Finding a screen
 
