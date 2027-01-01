@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     // "baseUrl": ".",
-    "baseUrl": "https://safi-6ljs403uc-codeclubs-projects.vercel.app",
+    "baseUrl": "https://safi-beige.vercel.app",
     "paths": { "@/*": ["./src/*"] },
     "jsx": "react-jsx"
   }
