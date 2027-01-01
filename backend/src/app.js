@@ -49,7 +49,12 @@ import './routes/partyReports.js';
 export function createApp() {
   const app = express();
   app.use(helmet());
-  app.use(cors()); 
+  app.use(cors(
+    {
+    origin: ['https://safi-travel-tour.vercel.app/', 'http://localhost:5173'],
+    credentials: true,
+    }
+  )); 
   // Browsers must not keep private data. Images set their own rule.
   app.use('/api', (request, response, next) => { response.set('Cache-Control', 'no-store'); next(); });
 
