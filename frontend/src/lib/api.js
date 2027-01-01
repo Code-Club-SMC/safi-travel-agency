@@ -10,7 +10,7 @@ export class ApiError extends Error {
 export async function api(path, { method = 'GET', body } = {}) {
   let response;
   try {
-    response = await fetch(`/api${path}`, {
+    response = await fetch(`https://safi-beige.vercel.app/api${path}`, {
       method,
       headers: body && { 'Content-Type': 'application/json' },
       body: body && JSON.stringify(body),
