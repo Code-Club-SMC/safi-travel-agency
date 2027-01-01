@@ -6,5 +6,5 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
-  server: { port: 5173, strictPort: true, proxy: { '/api': 'http://localhost:4000' } },
+  server: { port: 5173, strictPort: true, proxy: { '/api': 'https://safi-beige.vercel.app' } },
 });
