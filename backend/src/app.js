@@ -1,5 +1,6 @@
 import express from 'express';
 import helmet from 'helmet';
+import cors from 'cors';
 import { requireBranch, requireLogin, requireRight } from './middleware/access.js';
 import { errorHandler, unknownRoute } from './middleware/errors.js';
 import { RESOURCES } from './resources.js';
@@ -48,6 +49,7 @@ import './routes/partyReports.js';
 export function createApp() {
   const app = express();
   app.use(helmet());
+  app.use(cors({ origin: true, credentials: true })); 
   // Browsers must not keep private data. Images set their own rule.
   app.use('/api', (request, response, next) => { response.set('Cache-Control', 'no-store'); next(); });
 
