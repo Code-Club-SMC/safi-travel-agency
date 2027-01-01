@@ -1,0 +1,6 @@
+tests/
+.env.example
+node_modules/
+.env
+.env.example
+data/

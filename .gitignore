@@ -1,0 +1,15 @@
+AGENTS.md
+CLAUDE.md
+DECISION.md
+README.md
+ROADMAP.md  
+SCREENS.md
+ACCOUNTING.md
+docs/
+.claude
+
+node_modules/
+dist/
+.env
+backend/.data/
+

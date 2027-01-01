@@ -1,0 +1,23 @@
+{
+  "name": "safi-backend",
+  "private": true,
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "seed": "node --env-file=.env scripts/seed.js",
+    "dev": "node --env-file=.env --watch server.js",
+    "start": "node --env-file=.env server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^8.3.1",
+    "mongoose": "^9.13.6",
+    "nodemailer": "^11.4.1",
+    "zod": "^4.6.7"
+  }
+}

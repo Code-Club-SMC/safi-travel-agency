@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/atkinson-hyperlegible-next";
+
+/* The app is always light. Without this, a computer set to dark would turn the fields grey. */
+@custom-variant dark (&:is(.dark *));
+
+/* The project's colours. AGENTS.md says where each one is used. */
+:root {
+  color-scheme: light;
+  --radius: 0.375rem;
+  --background: #ffffff;
+  --foreground: #16242f;
+  --navy: #0a2f4a;
+  --navy-light: #16425f;
+  --brand: #068bcc;
+  --signal: #c2410c;
+  --signal-on-navy: #f28c28;
+  --primary: #056fa6;
+  --primary-foreground: #ffffff;
+  --secondary: #eaf3f8;
+  --secondary-foreground: #0a2f4a;
+  --accent: #eaf3f8;
+  --accent-foreground: #0a2f4a;
+  --muted: #f3f7fa;
+  --muted-foreground: #51636f;
+  --popover: #ffffff;
+  --popover-foreground: #16242f;
+  --destructive: #b42318;
+  --border: #d3dee6;
+  --input: #8296a4;
+  --ring: #068bcc;
+}
+
+@theme inline {
+  --font-sans: "Atkinson Hyperlegible Next Variable", "Segoe UI", sans-serif;
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-navy: var(--navy);
+  --color-navy-light: var(--navy-light);
+  --color-brand: var(--brand);
+  --color-signal: var(--signal);
+  --color-signal-on-navy: var(--signal-on-navy);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    scrollbar-width: thin;
+    scrollbar-color: #9db2c1 transparent;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+  }
+  h1, h2, h3 { color: var(--navy); text-wrap: balance; }
+  button:not(:disabled), [role="button"], select, summary { cursor: pointer; }
+}
+
+/* Dialogs, menus and lists open and close in 200 ms. */
+[data-slot$="-content"], [data-slot$="-overlay"] { --tw-animate-duration: 200ms; }
+
+/* Moving between a list and its form cross-fades the page, and nothing else. */
+main { view-transition-name: page; }
+::view-transition-group(page), ::view-transition-old(page), ::view-transition-new(page) { animation-duration: 200ms; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+
+@keyframes appear { from { opacity: 0; } }
+@keyframes take-off { from { transform: translate(38%, 90%) rotate(6deg); opacity: 0; } }
+.appear { animation: appear 200ms ease-out; }
+.take-off { animation: take-off 1100ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+  @page upright { size: A4 portrait; margin: 12mm; }
+  @page wide { size: A4 landscape; margin: 10mm; }
+  @page slip { size: 80mm 200mm; margin: 4mm; }
+  .print-upright { page: upright; }
+  .print-wide { page: wide; }
+  .print-slip { page: slip; }
+  .no-print, [data-sonner-toaster] { display: none !important; }
+  body { font-size: 9pt; }
+  tr { break-inside: avoid; }
+  thead { display: table-header-group; }
+}
