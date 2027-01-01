@@ -1,6 +1,7 @@
 import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
+import { ensureInitialized } from './bootstrap.js';
 import { requireBranch, requireLogin, requireRight } from './middleware/access.js';
 import { errorHandler, unknownRoute } from './middleware/errors.js';
 import { RESOURCES } from './resources.js';
@@ -49,14 +50,20 @@ import './routes/partyReports.js';
 export function createApp() {
   const app = express();
   app.use(helmet());
-  app.use(cors(
-    {
+  app.use(cors({
     origin: ['https://safi-travel-tour.vercel.app', 'http://localhost:5173'],
     credentials: true,
-    }
-  )); 
+  }));
   // Browsers must not keep private data. Images set their own rule.
   app.use('/api', (request, response, next) => { response.set('Cache-Control', 'no-store'); next(); });
+  app.use(async (request, response, next) => {
+    try {
+      await ensureInitialized();
+      next();
+    } catch (error) {
+      next(error);
+    }
+  });
 
   app.use('/api/auth', express.json(), authRoutes);
   app.use('/api/public/vouchers', publicVoucherRoutes); // for the QR code on a voucher
@@ -99,3 +106,5 @@ export function createApp() {
   app.use(errorHandler);
   return app;
 }
+
+export default createApp();
